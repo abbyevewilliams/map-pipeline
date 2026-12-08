@@ -20,9 +20,6 @@ if USE_PICARD:
                 "results/logs/markduplicates/{sample}.log",
             params:
                 extra=f"--REMOVE_DUPLICATES {str(config['remove_duplicates_picard']).lower()} --CREATE_INDEX true"
-            threads: 4
-            resources:
-                mem="64GB"
             wrapper:
                 "v9.19.5/bio/picard/markduplicates"
 
@@ -36,8 +33,6 @@ if USE_DEDUP:
             "../../envs/dedup.yaml"
         log:
             "results/logs/dedup/{sample}.log"
-        resources:
-            mem="100GB"
         shell:
             """
             export _JAVA_OPTIONS="-Xmx90G"

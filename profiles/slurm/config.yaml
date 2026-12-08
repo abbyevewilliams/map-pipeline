@@ -8,8 +8,11 @@ default-resources:
     runtime: 360
 
 set-threads:
+    bwa_index: 4
+    bwa_index_aln: 4
     bwa_mem2_pe: 8
     bwa_mem2_merged: 8
+    markduplicates_bam: 4
     mapdamage2: 8
 
 set-resources:
@@ -18,6 +21,10 @@ set-resources:
         mem_mb: 2000
     fastp:
         mem_mb: attempt * 16000
+    bwa_index:
+        mem_mb: 32000
+    bwa_index_aln:
+        mem_mb: 32000
     bwa_mem2_pe:
         slurm_partition: "long"
         slurm_account: "biol-silvereye"
@@ -28,11 +35,11 @@ set-resources:
         slurm_account: "biol-silvereye"
         mem_mb: 32000
         runtime: 5760
+    markduplicates_bam:
+        mem_mb: 64000
     dedup:
-        slurm_account: "biol-silvereye"
         mem_mb: 100000
     mapdamage2:
         slurm_partition: "long"
-        slurm_account: "biol-silvereye"
         mem_mb: 64000
         runtime: 1440

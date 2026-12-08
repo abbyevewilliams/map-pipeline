@@ -19,7 +19,7 @@ rule all:
         FASTQC_TARGETS["pre_trim"],
         FASTQC_TARGETS["post_trim"] if TRIM_READS else [],
         "results/mapping_summary.txt",                        # summary of stats
-        "results/average_depth.txt",                              # average depth
+        "results/average_depth.txt",                          # average depth
 
 localrules:
     all

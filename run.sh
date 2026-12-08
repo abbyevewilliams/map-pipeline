@@ -13,6 +13,7 @@ ml Anaconda3
 source activate ./snakemake-env
 
 # Run the pipeline
+#snakemake -n
 snakemake --unlock
 snakemake --workflow-profile profiles/slurm \
 	--use-conda -j 200
