@@ -10,6 +10,7 @@ import os
 #     Load options from config
 # ==============================================================================
 
+RUN_FASTQC=config["fastqc"]
 TRIM_READS=config["trim_reads"]
 MAPDAMAGE_RESCALE=config["mapdamage_rescale"]
 
@@ -24,6 +25,10 @@ samples = pd.read_csv(
     dtype=str,
     keep_default_na=False
 )
+
+# Assign placeholders for missing sequencing-unit information
+samples["flowcell"] = samples["flowcell"].fillna("").replace("", "fc0")
+samples["lane"] = samples["lane"].fillna("").replace("", "l0")
 
 # Create list of samples
 SAMPLES = samples["sample_id"].unique().tolist()

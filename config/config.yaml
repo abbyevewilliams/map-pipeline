@@ -8,10 +8,11 @@ samples: "/data/biol-silvereye/ball6625/pipelines/map-pipeline/config/albo_sampl
 
 # ------------------------- WORKFLOW OPTIONS -----------------------------------
 
+fastqc: False
 trim_reads: False
 bwa_method: "aln"
 dedup_method: "dedup"
-remove_duplicates_picard: false
+remove_duplicates_picard: False
 mapdamage_rescale: True
 
 # ------------------------- PARAMS ---------------------------------------------

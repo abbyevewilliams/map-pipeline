@@ -12,6 +12,7 @@ set-threads:
     bwa_index_aln: 4
     bwa_mem2_pe: 8
     bwa_mem2_merged: 8
+    bwa_aln: 8
     markduplicates_bam: 4
     mapdamage2: 8
 
@@ -27,12 +28,14 @@ set-resources:
         mem_mb: 32000
     bwa_mem2_pe:
         slurm_partition: "long"
-        slurm_account: "biol-silvereye"
         mem_mb: 32000
         runtime: 5760
     bwa_mem2_merged:
         slurm_partition: "long"
-        slurm_account: "biol-silvereye"
+        mem_mb: 32000
+        runtime: 5760
+    bwa_aln:
+        slurm_partition: "long"
         mem_mb: 32000
         runtime: 5760
     markduplicates_bam:

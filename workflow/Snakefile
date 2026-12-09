@@ -16,10 +16,11 @@ include: "rules/common.smk"
 
 rule all:
     input:
-        FASTQC_TARGETS["pre_trim"],
+        FASTQC_TARGETS["pre_trim"] if RUN_FASTQC else [],
         FASTQC_TARGETS["post_trim"] if TRIM_READS else [],
         "results/mapping_summary.txt",                        # summary of stats
         "results/average_depth.txt",                          # average depth
+        expand("results/mapdamage/{sample}/{sample}.rescaled.bam",sample=SAMPLES) if MAPDAMAGE_RESCALE else []
 
 localrules:
     all
@@ -28,7 +29,8 @@ localrules:
 #     Rule Modules
 # ==============================================================================
 
-include: "rules/01_fastqc.smk"
+if RUN_FASTQC:
+    include: "rules/01_fastqc.smk"
 if TRIM_READS:
     include: "rules/02_trim.smk"
 include: "rules/03_map.smk"

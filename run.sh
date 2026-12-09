@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=map-pipeline
-#SBATCH --partition=short
-#SBATCH --time=12:00:00
+#SBATCH --partition=long
+#SBATCH --time=4-00:00:00
 #SBATCH --mem-per-cpu=2G
 #SBATCH --output=slurm_%j.log
 #SBATCH --error=slurm_%j.error
@@ -16,4 +16,4 @@ source activate ./snakemake-env
 #snakemake -n
 snakemake --unlock
 snakemake --workflow-profile profiles/slurm \
-	--use-conda -j 200
+	--use-conda -j 200 --rerun-incomplete
