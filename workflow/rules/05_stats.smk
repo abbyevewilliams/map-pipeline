@@ -6,6 +6,8 @@ rule samtools_average_depth:
     output:
         "results/depth/{sample}.txt"
     threads: 1
+    conda:
+        "../../envs/samtools.yaml"
     shell:
         r"""
         samtools depth -a {input.bam:q} |

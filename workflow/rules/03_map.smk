@@ -26,7 +26,7 @@ if BWA_ALN:
         output:
             idx=multiext(config["reference_genome"], ".amb", ".ann", ".bwt", ".pac", ".sa"),
         log:
-            "results/logs/bwa_index_aln/{genome}.{alg}.log",
+            "results/logs/bwa_index_aln/index.log",
         wrapper:
             "v5.10.0/bio/bwa/index"
 
@@ -161,27 +161,3 @@ if BWA_ALN:
             "results/logs/bwa_sampe/{sample}/{flowcell}_{lane}.log"
         wrapper:
             "v9.19.5/bio/bwa/sampe"
-
-# Helper function for finding all BAMs associated with a particular sample
-
-def get_dedup_input(wc):
-
-    rows = samples.loc[
-        samples["sample_id"] == wc.sample
-    ]
-
-    bams = []
-
-    for row in rows.itertuples():
-
-        prefix = (
-            f"results/mapped/{wc.sample}/{row.flowcell}_{row.lane}"
-        )
-
-        if row.read1 and row.read2:
-            bams.append(f"{prefix}_paired.bam")
-
-        if row.readU:
-            bams.append(f"{prefix}_U.bam")
-
-    return bams

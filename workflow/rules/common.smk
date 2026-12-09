@@ -109,3 +109,27 @@ for row in samples.itertuples():
                 FASTQC_TARGETS[stage].append(
                     f"results/fastqc_{stage}/{filename}"
                 )
+
+# Helper function for finding all BAMs associated with a particular sample
+
+def get_dedup_input(wc):
+
+    rows = samples.loc[
+        samples["sample_id"] == wc.sample
+    ]
+
+    bams = []
+
+    for row in rows.itertuples():
+
+        prefix = (
+            f"results/mapped/{wc.sample}/{row.flowcell}_{row.lane}"
+        )
+
+        if row.read1 and row.read2:
+            bams.append(f"{prefix}_paired.bam")
+
+        if row.readU:
+            bams.append(f"{prefix}_U.bam")
+
+    return bams

@@ -4,15 +4,15 @@ reference_genome: "/data/biol-silvereye/data/ref_genome/zosterops_lateralis/GCA_
 
 # ------------------------- PATH TO SAMPLES ------------------------------------
 
-samples: "/data/biol-silvereye/ball6625/pipelines/map-pipeline/config/tasmania_residents_samples.txt"
+samples: "/data/biol-silvereye/ball6625/pipelines/map-pipeline/config/albo_samples.txt"
 
 # ------------------------- WORKFLOW OPTIONS -----------------------------------
 
-trim_reads: True
-bwa_method: "mem2"
-dedup_method: "picard"
+trim_reads: False
+bwa_method: "aln"
+dedup_method: "dedup"
 remove_duplicates_picard: false
-mapdamage_rescale: False
+mapdamage_rescale: True
 
 # ------------------------- PARAMS ---------------------------------------------
 
