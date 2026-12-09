@@ -61,8 +61,10 @@ You should configure the following options in the `config/config.yaml`:
 
 ## References
 
-> Köster, J., Mölder, F., Jablonski, K. P., Letcher, B., Hall, M. B., Tomkins-Tinch, C. H., Sochat, V., Forster, J., Lee, S., Twardziok, S. O., Kanitz, A., Wilm, A., Holtgrewe, M., Rahmann, S., & Nahnsen, S. _Sustainable data analysis with Snakemake_. F1000Research, 10:33, 10, 33, **2021**. https://doi.org/10.12688/f1000research.29032.2.
+> Köster, J., Mölder, F., Jablonski, K. P., Letcher, B., Hall, M. B., Tomkins-Tinch, C. H., Sochat, V., Forster, J., Lee, S., Twardziok, S. O., Kanitz, A., Wilm, A., Holtgrewe, M., Rahmann, S., & Nahnsen, S. _Sustainable data analysis with Snakemake_. F1000Research, 10:33, 10, 33, **2021**. https://doi.org/10.12688/f1000research.29032.2.7
+
 > Irestedt M, Thörn F, Müller IA, Jønsson KA, Ericson PGP, Blom MPK. _A guide to avian museomics: Insights gained from resequencing hundreds of avian study skins. Molecular Ecology Resources_. **2022** Oct;22(7):2672–84. doi:10.1111/1755-0998.13660
+
 > Oliva A, Tobler R, Llamas B, Souilmi Y. _Additional evaluations show that specific BWA-aln settings still outperform BWA-mem for ancient DNA data alignment_. Ecol Evol. **2021** Dec;11(24):18743–8. doi:10.1002/ece3.8297
 
 ---
